@@ -1,45 +1,86 @@
 /* ==========================================
-   IMPRESIÓN / EXPORTAR A PDF
+   IMPRESIÓN / GUARDAR COMO PDF
    Un CV casi siempre termina impreso o
    guardado como PDF por el reclutador.
+   (Se enlaza con media="print" en el HTML.)
 ========================================== */
 @media print {
-    body {
-        background: #ffffff !important;
-        color: #111827 !important;
+    @page {
+        size: letter;
+        margin: 14mm 14mm 12mm;
     }
 
+    :root {
+        --text-main: #111827;
+        --text-muted: #374151;
+        --accent-blue: #0369a1;
+        --accent-green: #15803d;
+        --accent-purple: #111827;
+    }
+
+    html,
+    body {
+        background: #fff !important;
+        color: var(--text-main) !important;
+        font-size: 11pt;
+        line-height: 1.45;
+    }
+
+    /* Elementos interactivos o decorativos que no tienen sentido en papel */
     .topbar,
     .skip-link,
-    .contact__copy,
     .hero__actions,
+    .hero__eyebrow,
+    .contact__link--action,
+    .contact__hint,
+    .contact__share,
     .footer {
         display: none !important;
     }
 
+    .print-only { display: inline !important; }
+
+    .section { padding: 0 !important; }
+    .container { width: 100%; max-width: none; }
+
+    .cv {
+        padding: 0;
+        border: 0;
+        background: none;
+    }
+
+    /* Encabezado compacto: foto pequeña a la izquierda */
     .hero {
-        grid-template-columns: 1fr;
+        grid-template-columns: 110px 1fr;
+        gap: 18px;
         text-align: left;
+        padding: 0 0 12px;
     }
+    .hero__photo { order: 0; }
+    .hero__photo-frame {
+        width: 110px;
+        height: 110px;
+        padding: 0;
+        background: none;
+    }
+    .hero__img { border: 1px solid #d1d5db; }
+    .hero__content { gap: 6px; }
+    .hero__title { font-size: 20pt; }
+    .hero__role { font-size: 11pt; }
+    .hero__pitch { font-size: 10pt; max-width: none; }
 
+    /* Se conservan las dos columnas para que quepa en menos páginas */
     .cv__grid {
-        display: block !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 10px;
     }
 
-    .education__item,
-    .contact {
-        background: #ffffff !important;
+    .card {
+        background: #fff !important;
         border: 1px solid #d1d5db !important;
+        padding: 10px 12px;
         break-inside: avoid;
-        page-break-inside: avoid;
-        margin-bottom: 12px;
-    }
-
-    .education__detail,
-    .experience-list__item,
-    .skills-list__item,
-    .contact__label {
-        color: #374151 !important;
     }
 
     .chip,
@@ -47,14 +88,16 @@
         background: #f3f4f6 !important;
         border-color: #d1d5db !important;
         color: #111827 !important;
+        min-height: 0;
     }
 
     a {
         color: #111827 !important;
-        text-decoration: underline;
+        text-decoration: none;
     }
 
-    .section {
-        padding: 0 !important;
+    .contact__link {
+        display: inline;
+        min-height: 0;
     }
 }

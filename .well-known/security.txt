@@ -1,0 +1,5 @@
+# Política de divulgación responsable para cv.alejandromtz.dev
+Contact: mailto:alejandromtz200102@gmail.com
+Expires: 2027-11-26T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://cv.alejandromtz.dev/.well-known/security.txt

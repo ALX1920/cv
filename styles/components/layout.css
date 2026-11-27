@@ -9,6 +9,11 @@
 
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
 }
 
 body {
@@ -68,13 +73,18 @@ button:focus-visible,
     border: 0;
 }
 
+/* Visible solo al imprimir (ver print.css) */
+.print-only {
+    display: none;
+}
+
 /* Enlace "saltar al contenido" para lectores de pantalla y teclado */
 .skip-link {
     position: absolute;
     left: -999px;
     top: 0;
     background: var(--accent-blue);
-    color: #020617;
+    color: var(--text-on-accent);
     padding: 10px 16px;
     border-radius: 0 0 8px 0;
     font-weight: 600;
@@ -119,7 +129,7 @@ button:focus-visible,
 .logo__text {
     font-size: 1.1rem;
     font-weight: 600;
-    color: #fff;
+    color: var(--text-main);
 }
 
 /* ==========================================
@@ -127,21 +137,6 @@ button:focus-visible,
 ========================================== */
 .section {
     padding: 40px 0 60px;
-}
-
-.section__header {
-    margin-bottom: 25px;
-    text-align: left;
-}
-
-.section__title {
-    font-size: 1.8rem;
-    margin-bottom: 6px;
-}
-
-.section__subtitle {
-    font-size: 0.95rem;
-    color: var(--text-muted);
 }
 
 /* ==========================================
@@ -235,13 +230,14 @@ button:focus-visible,
     padding: 18px 16px;
     border-radius: var(--radius-card);
     border: 1px solid var(--border-soft);
-    background: rgba(15, 23, 42, 0.8);
+    background: var(--surface);
 }
 
 .cv__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+    margin-top: 28px;
 }
 
 /* Las tarjetas más largas ocupan el ancho completo */
@@ -249,17 +245,11 @@ button:focus-visible,
     grid-column: 1 / -1;
 }
 
-.cv__hint {
-    margin-top: 6px;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-}
-
 /* ==========================================
    FOOTER
 ========================================== */
 .footer {
-    border-top: 1px solid rgba(15, 23, 42, 0.9);
+    border-top: 1px solid var(--border-soft);
     padding: 18px 0;
     background: rgba(2, 6, 23, 0.95);
 }
@@ -308,8 +298,8 @@ button:focus-visible,
         padding: 28px 0 40px;
     }
 
-    .section__title {
-        font-size: 1.4rem;
+    .hero__title {
+        font-size: 1.8rem;
     }
 
     .hero__photo-frame {
@@ -321,4 +311,16 @@ button:focus-visible,
         flex-direction: column;
         align-items: flex-start;
     }
+}
+
+/* ==========================================
+   PÁGINA 404
+========================================== */
+.not-found {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px;
 }

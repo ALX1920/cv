@@ -1,29 +1,52 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Seguridad: GitHub Pages no permite cabeceras HTTP propias, así que se declaran aquí -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
     <title>Alejandro Martínez — Currículum</title>
     <meta name="description" content="Alejandro Martínez — Estudiante de Ingeniería en Desarrollo de Software enfocado en ciberseguridad y hacking ético. Disponible para prácticas y roles trainee.">
     <meta name="author" content="Alejandro Martínez">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#020617">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://cv.alejandromtz.dev/">
 
     <!-- Open Graph / redes sociales -->
     <meta property="og:type" content="profile">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Alejandro Martínez">
     <meta property="og:title" content="Alejandro Martínez — Currículum">
     <meta property="og:description" content="Estudiante de Ingeniería en Desarrollo de Software enfocado en ciberseguridad y hacking ético.">
-    <meta property="og:image" content="https://cv.alejandromtz.dev/img/perfil.jpeg">
     <meta property="og:url" content="https://cv.alejandromtz.dev/">
+    <meta property="og:image" content="https://cv.alejandromtz.dev/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Foto de perfil de Alejandro Martínez">
+    <meta property="profile:first_name" content="Alejandro">
+    <meta property="profile:last_name" content="Martínez">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="favicon.ico" sizes="32x32">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <!-- Íconos -->
+    <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="favicon/android-chrome-192x192.png">
     <link rel="manifest" href="favicon/site.webmanifest">
 
-    <!-- Único stylesheet a enlazar: main.css importa todo lo demás -->
-    <link rel="stylesheet" href="styles/main.css">
+    <!-- Precarga de la imagen principal (LCP) -->
+    <link rel="preload" as="image" href="img/perfil-400.webp" type="image/webp" fetchpriority="high">
+
+    <!-- Estilos: se enlazan por separado para que se descarguen en paralelo (sin @import en cascada) -->
+    <link rel="stylesheet" href="styles/palette.css">
+    <link rel="stylesheet" href="styles/components/layout.css">
+    <link rel="stylesheet" href="styles/components/buttons.css">
+    <link rel="stylesheet" href="styles/components/cards.css">
+    <link rel="stylesheet" href="styles/components/print.css" media="print">
 
     <!-- Datos estructurados para buscadores -->
     <script type="application/ld+json">
@@ -31,14 +54,25 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Alejandro Martínez",
+        "url": "https://cv.alejandromtz.dev/",
+        "image": "https://cv.alejandromtz.dev/img/perfil-400.jpg",
         "jobTitle": "Estudiante de Ingeniería en Desarrollo de Software",
         "email": "mailto:alejandromtz200102@gmail.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "León",
+            "addressRegion": "Guanajuato",
+            "addressCountry": "MX"
+        },
+        "knowsAbout": ["Ciberseguridad", "Hacking ético", "Python", "SQL", "Linux", "Redes", "Git"],
         "sameAs": [
             "https://github.com/ALX1920",
             "https://www.linkedin.com/in/alejandro-martinez-622a52313"
         ]
     }
     </script>
+
+    <script src="scripts/script.js" defer></script>
 </head>
 <body>
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
@@ -55,122 +89,117 @@
     </header>
 
     <main id="contenido">
-        <!-- ===========================
-             SECCIÓN CV PROFESIONAL
-        =========================== -->
-        <section id="cv" class="section container">
-            <div class="section__header">
-                <h1 class="section__title sr-only">Currículum de Alejandro Martínez</h1>
-            </div>
-
+        <section class="section container" aria-labelledby="nombre">
             <div class="cv">
                 <!-- INTRODUCCIÓN -->
                 <div class="hero">
                     <div class="hero__photo">
                         <div class="hero__photo-frame">
-                            <img src="img/perfil.jpeg" alt="Foto de perfil de Alejandro Martínez" class="hero__img" width="200" height="200">
+                            <picture>
+                                <source srcset="img/perfil-400.webp" type="image/webp">
+                                <img src="img/perfil-400.jpg" alt="Foto de perfil de Alejandro Martínez" class="hero__img" width="200" height="200" fetchpriority="high" decoding="async">
+                            </picture>
                         </div>
                     </div>
 
                     <div class="hero__content">
                         <span class="hero__eyebrow">Disponible para prácticas y trainee</span>
-                        <p class="hero__title">Alejandro Martínez</p>
+                        <h1 class="hero__title" id="nombre">Alejandro Martínez</h1>
                         <p class="hero__role">Desarrollador junior en formación · Ciberseguridad y hacking ético</p>
                         <p class="hero__pitch">
-                            Estudiante de Ingeniería en Desarrollo de Software con enfoque autodidacta en ciberseguridad. Formación académica, laboratorios prácticos y 8 meses de experiencia laboral real me dieron disciplina, organización y capacidad para trabajar bajo presión. Busco mi primera oportunidad como desarrollador junior o practicante en ciberseguridad — remoto o en León, Guanajuato.
+                            Estudiante de Ingeniería en Desarrollo de Software con enfoque autodidacta en ciberseguridad. Formación académica, laboratorios prácticos y experiencia laboral real me dieron disciplina, organización y capacidad para trabajar bajo presión. Busco mi primera oportunidad como desarrollador junior o practicante en ciberseguridad — remoto o en León, Guanajuato.
                         </p>
                         <div class="hero__actions">
                             <a href="mailto:alejandromtz200102@gmail.com" class="btn btn--primary">Escríbeme</a>
                             <a href="https://github.com/ALX1920" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">Ver GitHub</a>
-                            <button type="button" class="btn btn--secondary" id="downloadBtn">Descargar PDF</button>
+                            <button type="button" class="btn btn--secondary" id="printBtn">Guardar como PDF</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="cv__grid" style="margin-top: 28px;">
+                <div class="cv__grid">
 
                     <!-- EXPERIENCIA LABORAL -->
-                    <article class="education__item cv__item--full">
-                        <h2 class="education__title">Experiencia laboral</h2>
+                    <article class="card cv__item--full" aria-labelledby="experiencia">
+                        <h2 class="card__title" id="experiencia">Experiencia laboral</h2>
 
-                        <p class="education__detail"><strong>Promotor Electrolit — Laboratorios Pisa</strong></p>
-                        <p class="education__detail">Junio 2025 – Actualidad (8 meses) · León, Guanajuato</p>
+                        <p class="card__text"><strong>Promotor Electrolit — Laboratorios Pisa</strong></p>
+                        <p class="card__text"><time datetime="2025-06">Junio 2025</time> – Actualidad · León, Guanajuato</p>
 
-                        <ul class="experience-list" style="margin-top: 8px;">
-                            <li class="experience-list__item">Gestión de inventario, acomodo de producto y control de caducidades en punto de venta.</li>
-                            <li class="experience-list__item">Coordinación directa con encargados de tienda para cumplir rutas y metas diarias.</li>
-                            <li class="experience-list__item">Elaboración de reportes diarios de desempeño y cumplimiento de objetivos.</li>
-                            <li class="experience-list__item">Compaginación del empleo con los estudios universitarios, administrando tiempo y recursos de forma autónoma.</li>
+                        <ul class="list">
+                            <li class="list__item">Gestión de inventario, acomodo de producto y control de caducidades en punto de venta.</li>
+                            <li class="list__item">Coordinación directa con encargados de tienda para cumplir rutas y metas diarias.</li>
+                            <li class="list__item">Elaboración de reportes diarios de desempeño y cumplimiento de objetivos.</li>
+                            <li class="list__item">Compaginación del empleo con los estudios universitarios, administrando tiempo y recursos de forma autónoma.</li>
                         </ul>
                     </article>
 
                     <!-- FORMACIÓN -->
-                    <article class="education__item">
-                        <h2 class="education__title">Formación académica</h2>
+                    <article class="card" aria-labelledby="formacion">
+                        <h2 class="card__title" id="formacion">Formación académica</h2>
 
-                        <p class="education__detail"><strong>Ingeniería en Desarrollo de Software</strong></p>
-                        <p class="education__detail">2024 – Actualidad · Universidad (en curso)</p>
+                        <p class="card__text"><strong>Ingeniería en Desarrollo de Software</strong></p>
+                        <p class="card__text"><time datetime="2024">2024</time> – Actualidad · Universidad (en curso)</p>
 
-                        <p class="education__detail" style="margin-top: 10px;"><strong>Ciberseguridad y hacking ético (autodidacta)</strong></p>
-                        <p class="education__detail">Cursos, laboratorios y plataformas prácticas:</p>
+                        <p class="card__text card__text--spaced"><strong>Ciberseguridad y hacking ético (autodidacta)</strong></p>
+                        <p class="card__text">Cursos, laboratorios y plataformas prácticas:</p>
 
-                        <ul class="skills-list" style="margin-top: 6px;">
-                            <li class="skills-list__item">Fundamentos de redes</li>
-                            <li class="skills-list__item">Linux para ciberseguridad</li>
-                            <li class="skills-list__item">Pruebas de penetración básicas</li>
-                            <li class="skills-list__item">Análisis de vulnerabilidades</li>
-                            <li class="skills-list__item">Buenas prácticas de seguridad</li>
+                        <ul class="list">
+                            <li class="list__item">Fundamentos de redes</li>
+                            <li class="list__item">Linux para ciberseguridad</li>
+                            <li class="list__item">Pruebas de penetración básicas</li>
+                            <li class="list__item">Análisis de vulnerabilidades</li>
+                            <li class="list__item">Buenas prácticas de seguridad</li>
                         </ul>
                     </article>
 
-                    <!-- HABILIDADES TÉCNICAS -->
-                    <article class="education__item">
-                        <h2 class="education__title">Habilidades técnicas</h2>
-                        <div class="stack__chips">
-                            <span class="chip chip--stack">Python</span>
-                            <span class="chip chip--stack">SQL</span>
-                            <span class="chip chip--stack">Linux</span>
-                            <span class="chip chip--stack">Redes</span>
-                            <span class="chip chip--stack">Git</span>
-                            <span class="chip chip--stack">GitHub</span>
-                        </div>
+                    <!-- HABILIDADES -->
+                    <article class="card" aria-labelledby="tecnicas">
+                        <h2 class="card__title" id="tecnicas">Habilidades técnicas</h2>
+                        <ul class="chips">
+                            <li class="chip">Python</li>
+                            <li class="chip">SQL</li>
+                            <li class="chip">Linux</li>
+                            <li class="chip">Redes</li>
+                            <li class="chip">Git y GitHub</li>
+                        </ul>
 
-                        <h2 class="education__title" style="margin-top: 16px;">Habilidades blandas</h2>
-                        <div class="stack__chips">
-                            <span class="chip chip--stack">Responsabilidad</span>
-                            <span class="chip chip--stack">Disciplina</span>
-                            <span class="chip chip--stack">Comunicación clara</span>
-                            <span class="chip chip--stack">Trabajo autónomo</span>
-                            <span class="chip chip--stack">Aprendizaje rápido</span>
-                            <span class="chip chip--stack">Adaptabilidad</span>
-                        </div>
+                        <h2 class="card__title card__title--spaced">Habilidades blandas</h2>
+                        <ul class="chips">
+                            <li class="chip">Responsabilidad</li>
+                            <li class="chip">Disciplina</li>
+                            <li class="chip">Comunicación clara</li>
+                            <li class="chip">Trabajo autónomo</li>
+                            <li class="chip">Aprendizaje rápido</li>
+                            <li class="chip">Adaptabilidad</li>
+                        </ul>
                     </article>
 
                     <!-- CONTACTO Y REDES -->
-                    <article class="contact cv__item--full">
-                        <h2 class="education__title">Contacto</h2>
+                    <article class="card contact cv__item--full" aria-labelledby="contacto">
+                        <h2 class="card__title" id="contacto">Contacto</h2>
 
-                        <div class="contact__channels">
-                            <span class="contact__label">Correo</span>
+                        <div class="contact__channel">
+                            <span class="contact__label" id="lbl-correo">Correo</span>
                             <div class="contact__row">
-                                <button type="button" class="contact__value" data-copy="alejandromtz200102@gmail.com">alejandromtz200102@gmail.com</button>
-                                <a class="contact__link" href="mailto:alejandromtz200102@gmail.com">Enviar correo</a>
+                                <button type="button" class="contact__value" data-copy="alejandromtz200102@gmail.com" aria-describedby="lbl-correo" title="Copiar correo">alejandromtz200102@gmail.com</button>
+                                <a class="contact__link contact__link--action" href="mailto:alejandromtz200102@gmail.com">Enviar correo</a>
                             </div>
                         </div>
 
-                        <div class="contact__channels">
-                            <span class="contact__label">Teléfono</span>
+                        <div class="contact__channel">
+                            <span class="contact__label" id="lbl-tel">Teléfono</span>
                             <div class="contact__row">
-                                <button type="button" class="contact__value" data-copy="+52 477 640 4850">477 640 4850</button>
-                                <a class="contact__link" href="tel:+524776404850">Llamar</a>
+                                <button type="button" class="contact__value" data-copy="+52 477 640 4850" aria-describedby="lbl-tel" title="Copiar teléfono">+52 477 640 4850</button>
+                                <a class="contact__link contact__link--action" href="tel:+524776404850">Llamar</a>
                             </div>
                         </div>
 
-                        <div class="contact__channels">
+                        <div class="contact__channel">
                             <span class="contact__label">Redes y perfiles</span>
                             <div class="contact__links">
-                                <a href="https://github.com/ALX1920" class="contact__link" target="_blank" rel="noopener noreferrer">GitHub</a>
-                                <a href="https://www.linkedin.com/in/alejandro-martinez-622a52313" class="contact__link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                                <a href="https://github.com/ALX1920" class="contact__link" target="_blank" rel="noopener noreferrer">GitHub<span class="print-only"> — github.com/ALX1920</span></a>
+                                <a href="https://www.linkedin.com/in/alejandro-martinez-622a52313" class="contact__link" target="_blank" rel="noopener noreferrer">LinkedIn<span class="print-only"> — linkedin.com/in/alejandro-martinez-622a52313</span></a>
                             </div>
                         </div>
 
@@ -178,9 +207,9 @@
                             Disponibilidad: medio tiempo o fines de semana, remoto preferente. Abierto a esquemas de prácticas o trainee.
                         </p>
 
-                        <button type="button" class="contact__copy" id="shareBtn">
-                            Compartir este CV
-                        </button>
+                        <p class="contact__hint">Toca el correo o el teléfono para copiarlo.</p>
+
+                        <button type="button" class="contact__share" id="shareBtn">Compartir este CV</button>
                     </article>
 
                 </div>
@@ -191,10 +220,11 @@
     <footer class="footer">
         <div class="container footer__content">
             <span>© <span id="year">2026</span> Alejandro Martínez</span>
-            <span>León de los Aldama, Guanajuato, México</span>
+            <span>León, Guanajuato, México</span>
         </div>
     </footer>
 
-    <script src="scripts/script.js" defer></script>
+    <!-- Región para anunciar acciones (copiar, compartir) a lectores de pantalla -->
+    <div id="status" class="sr-only" role="status" aria-live="polite"></div>
 </body>
 </html>

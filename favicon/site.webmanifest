@@ -1,6 +1,6 @@
 {
-    "name": "Alejandro Martínez",
-    "short_name": "AM",
+    "name": "Alejandro Martínez — Currículum",
+    "short_name": "CV Alejandro",
     "icons": [
         {
             "src": "/favicon/android-chrome-192x192.png",
@@ -13,7 +13,9 @@
             "type": "image/png"
         }
     ],
-    "theme_color": "#000000",
-    "background_color": "#000000",
-    "display": "standalone"
+    "theme_color": "#020617",
+    "background_color": "#020617",
+    "display": "browser",
+    "start_url": "/",
+    "lang": "es-MX"
 }
