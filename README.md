@@ -35,8 +35,36 @@ carga con `media="print"`, así no bloquea el render en pantalla.
 GitHub Pages no permite configurar cabeceras HTTP, por lo que la política
 CSP y la `referrer` policy se declaran con `<meta>` en el `<head>`. La CSP
 solo permite recursos del propio dominio, así que no se deben agregar
-estilos ni scripts en línea. Recuerda renovar la fecha `Expires` de
-`security.txt` cada año.
+estilos ni scripts en línea. Además:
+
+- **Trusted Types** (`require-trusted-types-for 'script'`): el JS no puede
+  usar `innerHTML` ni APIs similares; usa siempre `textContent` y
+  `createElement`.
+- **Anti-clickjacking**: como `frame-ancestors` no funciona desde `<meta>`,
+  `script.js` oculta el contenido si la página se carga dentro de un iframe.
+- **Rama `main` protegida** contra force-push y borrado.
+
+Recuerda renovar la fecha `Expires` de `security.txt` cada año.
+
+## Integración continua
+
+`.github/workflows/calidad.yml` corre en cada push, en cada pull request y
+cada lunes:
+
+- **html-validate** — HTML válido y accesible (`.htmlvalidate.json`).
+- **lychee** — enlaces rotos (LinkedIn se excluye porque bloquea bots).
+- **Lighthouse** — accesibilidad, buenas prácticas y SEO ≥ 90
+  (`lighthouserc.json`).
+
+Las acciones están fijadas por SHA para evitar ataques a la cadena de
+suministro. El workflow no despliega nada: GitHub Pages sigue publicando
+desde `main`.
+
+Para validar el HTML en local:
+
+```bash
+npx html-validate index.html 404.html
+```
 
 ## Tecnologías
 

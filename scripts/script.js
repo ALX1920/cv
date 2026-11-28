@@ -1,4 +1,34 @@
 /* ============================================================
+   0. PROTECCIÓN CONTRA CLICKJACKING
+   GitHub Pages no permite enviar X-Frame-Options ni la directiva
+   CSP frame-ancestors (no funciona desde <meta>). Si la página se
+   carga dentro de un iframe de otro sitio, se oculta el contenido
+   y solo se muestra un enlace para abrir el CV en su propia pestaña.
+============================================================ */
+(function preventFraming() {
+    let framed;
+    try {
+        framed = window.self !== window.top;
+    } catch {
+        framed = true; // Acceder a window.top puede lanzar error si es de otro origen
+    }
+    if (!framed) return;
+
+    const link = document.createElement('a');
+    link.href = window.location.href;
+    link.target = '_top';
+    link.rel = 'noopener';
+    link.className = 'btn btn--primary';
+    link.textContent = 'Abrir el CV de Alejandro Martínez en una pestaña nueva';
+
+    const wrapper = document.createElement('main');
+    wrapper.className = 'container section not-found';
+    wrapper.append(link);
+
+    document.body.replaceChildren(wrapper);
+})();
+
+/* ============================================================
    UTILIDADES
 ============================================================ */
 const FEEDBACK_MS = 1500;
