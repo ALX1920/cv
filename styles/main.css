@@ -1,3 +1,65 @@
+/* ============================================================
+   MAIN.CSS — Estilos de pantalla del CV
+   Un solo archivo = una sola petición que bloquea el render.
+   Secciones:
+     1. Tokens de diseño (paleta)
+     2. Reset, layout general y responsive
+     3. Botones y chips
+     4. Tarjetas y contacto
+   Los estilos de impresión viven aparte en components/print.css
+   (se cargan con media="print" y no bloquean la pantalla).
+============================================================ */
+
+/* ============================================================
+   1. TOKENS DE DISEÑO
+============================================================ */
+:root {
+    /* Fondos */
+    --bg-main: #020617;
+    --card-bg: rgba(15, 23, 42, 0.9);
+    --surface: rgba(15, 23, 42, 0.8);
+    --border-soft: #1f2937;
+    --border-strong: rgba(75, 85, 99, 0.9);
+
+    /* Texto */
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --text-on-accent: #020617;
+
+    /* Acentos */
+    --accent-blue: #38bdf8;
+    --accent-purple: #a855f7;
+    --accent-green: #22c55e;
+
+    /* Botones */
+    --btn-primary-bg: #22c55e;
+    --btn-primary-bg-hover: #16a34a;
+    --btn-secondary-bg: #0f172a;
+    --btn-secondary-border: #38bdf8;
+    --btn-ghost-border: rgba(148, 163, 184, 0.7);
+
+    /* Forma */
+    --radius-card: 14px;
+    --radius-pill: 999px;
+
+    /* Movimiento */
+    --transition-fast: 0.2s ease;
+}
+
+/* Respeta la preferencia del usuario de reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================================
+   2. RESET, LAYOUT Y RESPONSIVE
+============================================================ */
 /* ==========================================
    RESET Y BASE
 ========================================== */
@@ -323,4 +385,180 @@ button:focus-visible,
     justify-content: center;
     align-items: flex-start;
     gap: 14px;
+}
+
+/* ============================================================
+   3. BOTONES Y CHIPS
+============================================================ */
+/* ==========================================
+   BOTONES
+========================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: background var(--transition-fast), border-color var(--transition-fast), transform 0.1s ease;
+}
+
+.btn--primary {
+    background: var(--btn-primary-bg);
+    color: var(--text-on-accent);
+}
+.btn--primary:hover {
+    background: var(--btn-primary-bg-hover);
+    transform: translateY(-1px);
+}
+
+.btn--ghost {
+    background: transparent;
+    border-color: var(--btn-ghost-border);
+    color: var(--text-main);
+}
+.btn--ghost:hover { border-color: var(--accent-blue); }
+
+.btn--secondary {
+    background: var(--btn-secondary-bg);
+    border-color: var(--btn-secondary-border);
+    color: var(--text-main);
+}
+.btn--secondary:hover { background: rgba(56, 189, 248, 0.12); }
+
+/* ==========================================
+   CHIPS
+========================================== */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chip {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--card-bg);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   BOTÓN COMPARTIR
+========================================== */
+.contact__share {
+    align-self: flex-start;
+    min-height: 36px;
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--card-bg);
+    border: 1px solid var(--accent-blue);
+    color: var(--accent-blue);
+    transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.contact__share:hover {
+    background: rgba(56, 189, 248, 0.15);
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   4. TARJETAS Y CONTACTO
+============================================================ */
+/* ==========================================
+   TARJETA GENÉRICA
+   (experiencia, formación, habilidades, contacto)
+========================================== */
+.card {
+    border-radius: var(--radius-card);
+    background: var(--card-bg);
+    border: 1px solid var(--border-soft);
+    padding: 14px 16px;
+}
+
+.card__title {
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+.card__title--spaced { margin-top: 16px; }
+
+.card__text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.card__text--spaced { margin-top: 10px; }
+
+/* Listas dentro de tarjetas */
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+}
+.list__item {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   CONTACTO
+========================================== */
+.contact {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact__channel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contact__label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.contact__row,
+.contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact__value {
+    min-height: 36px;
+    font-size: 0.9rem;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--card-bg);
+    border: 1px solid var(--border-strong);
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+.contact__value:hover { border-color: var(--accent-blue); }
+.contact__value[data-copied="true"] {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+}
+
+.contact__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-size: 0.85rem;
+    color: var(--accent-purple);
+}
+.contact__link:hover { text-decoration: underline; }
+
+.contact__note,
+.contact__hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
 }

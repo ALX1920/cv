@@ -39,13 +39,10 @@
     <link rel="manifest" href="favicon/site.webmanifest">
 
     <!-- Precarga de la imagen principal (LCP) -->
-    <link rel="preload" as="image" href="img/perfil-400.webp" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="img/perfil-400.webp" imagesrcset="img/perfil-200.webp 200w, img/perfil-400.webp 400w" imagesizes="(max-width: 640px) 160px, 200px" fetchpriority="high">
 
-    <!-- Estilos: se enlazan por separado para que se descarguen en paralelo (sin @import en cascada) -->
-    <link rel="stylesheet" href="styles/palette.css">
-    <link rel="stylesheet" href="styles/components/layout.css">
-    <link rel="stylesheet" href="styles/components/buttons.css">
-    <link rel="stylesheet" href="styles/components/cards.css">
+    <!-- Estilos: un solo archivo para pantalla; impresión aparte para no bloquear el render -->
+    <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/components/print.css" media="print">
 
     <!-- Datos estructurados para buscadores -->
@@ -81,7 +78,10 @@
         <div class="container">
             <div class="logo">
                 <span class="logo__circle" aria-hidden="true">
-                    <img src="favicon/apple-touch-icon.png" alt="" width="42" height="42">
+                    <picture>
+                        <source srcset="img/logo-84.webp" type="image/webp">
+                        <img src="img/logo-84.png" alt="" width="42" height="42" decoding="async">
+                    </picture>
                 </span>
                 <span class="logo__text">Alejandro Martínez</span>
             </div>
@@ -96,7 +96,7 @@
                     <div class="hero__photo">
                         <div class="hero__photo-frame">
                             <picture>
-                                <source srcset="img/perfil-400.webp" type="image/webp">
+                                <source type="image/webp" srcset="img/perfil-200.webp 200w, img/perfil-400.webp 400w" sizes="(max-width: 640px) 160px, 200px">
                                 <img src="img/perfil-400.jpg" alt="Foto de perfil de Alejandro Martínez" class="hero__img" width="200" height="200" fetchpriority="high" decoding="async">
                             </picture>
                         </div>

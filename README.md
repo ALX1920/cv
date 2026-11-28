@@ -12,23 +12,23 @@ cv/
 ├── .well-known/security.txt    # Contacto para reportar vulnerabilidades (RFC 9116)
 ├── .nojekyll                   # Evita que Jekyll ignore .well-known/
 ├── img/
-│   ├── perfil-400.webp / .jpg  # Foto de perfil optimizada (2x de 200 px)
+│   ├── perfil-200/400.webp     # Foto de perfil (srcset 1x/2x)
+│   ├── perfil-400.jpg          # Respaldo para navegadores sin WebP
+│   ├── logo-84.webp / .png     # Logo del encabezado (2x de 42 px)
 │   └── og-image.jpg            # Vista previa para redes (1200×630)
 ├── scripts/
-│   └── script.js               # Copiar contacto, compartir CV, guardar PDF, año
+│   └── script.js               # Anti-iframe, copiar contacto, compartir, PDF, año
 ├── styles/
-│   ├── palette.css             # Tokens de diseño (colores, radios, transiciones)
+│   ├── main.css                # Todos los estilos de pantalla (tokens → layout → componentes)
 │   └── components/
-│       ├── layout.css          # Reset, tipografía, layout general
-│       ├── buttons.css         # Botones, chips
-│       ├── cards.css           # Tarjetas de contenido y contacto
 │       └── print.css           # Estilos para imprimir / guardar como PDF
+├── .github/workflows/          # CI de calidad (ver abajo)
 └── CNAME
 ```
 
-Las hojas de estilo se enlazan por separado desde `index.html` (en lugar de
-`@import`) para que el navegador las descargue en paralelo. `print.css` se
-carga con `media="print"`, así no bloquea el render en pantalla.
+Los estilos de pantalla viven en un solo archivo (`main.css`, dividido en
+secciones) para que solo haya una petición que bloquee el render.
+`print.css` se carga con `media="print"`, así no bloquea la pantalla.
 
 ## Seguridad
 
@@ -53,8 +53,10 @@ cada lunes:
 
 - **html-validate** — HTML válido y accesible (`.htmlvalidate.json`).
 - **lychee** — enlaces rotos (LinkedIn se excluye porque bloquea bots).
-- **Lighthouse** — accesibilidad, buenas prácticas y SEO ≥ 90
-  (`lighthouserc.json`).
+- **Lighthouse** — accesibilidad, buenas prácticas y SEO ≥ 90; rendimiento
+  ≥ 90 como aviso (`lighthouserc.json`). Corre 3 veces y usa una lentitud de
+  CPU de 2× porque los servidores de GitHub ya son más lentos de lo que
+  Lighthouse asume.
 
 Las acciones están fijadas por SHA para evitar ataques a la cadena de
 suministro. El workflow no despliega nada: GitHub Pages sigue publicando
