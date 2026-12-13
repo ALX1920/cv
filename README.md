@@ -49,6 +49,8 @@ estilos ni scripts en línea. Además:
   tiene acciones sensibles.
 - **CSP con `default-src 'none'`**: solo se permite lo que el sitio usa
   (scripts, estilos, imágenes y manifest del propio dominio).
+  `connect-src 'self'` se mantiene porque Lighthouse descarga `robots.txt`
+  desde la página; sin él, la auditoría de SEO falla aunque el archivo exista.
 - **Rama `main` protegida** contra force-push y borrado.
 
 Recuerda renovar la fecha `Expires` de `security.txt` cada año.
