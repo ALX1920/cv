@@ -1,0 +1,14 @@
+# Mantiene al día las acciones de GitHub fijadas por SHA en los workflows.
+# Abre un PR semanal; el CI lo revisa antes de que lo aceptes.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "ci"
+    groups:
+      acciones:
+        patterns: ["*"]

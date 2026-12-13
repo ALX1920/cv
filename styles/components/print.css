@@ -5,8 +5,8 @@
    (Se enlaza con media="print" en el HTML.)
 ========================================== */
 @media print {
+    /* Sin "size": se respeta el papel del usuario (carta o A4) */
     @page {
-        size: letter;
         margin: 14mm 14mm 12mm;
     }
 
@@ -56,7 +56,10 @@
         text-align: left;
         padding: 0 0 12px;
     }
-    .hero__photo { order: 0; }
+    .hero__web {
+        color: var(--text-muted);
+        font-size: 9.5pt;
+    }
     .hero__photo-frame {
         width: 110px;
         height: 110px;

@@ -2,7 +2,15 @@
 .DS_Store
 **/.DS_Store
 
-# Editores
+# Editores y herramientas locales
 .vscode/
 .idea/
 *.swp
+.claude/
+
+# Node / Lighthouse CI (solo se usan en local o en el CI)
+node_modules/
+.lighthouseci/
+
+# Carpeta que genera el despliegue
+_site/

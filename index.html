@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Seguridad: GitHub Pages no permite cabeceras HTTP propias, así que se declaran aquí -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <title>Alejandro Martínez — Currículum</title>
@@ -106,6 +106,7 @@
                         <span class="hero__eyebrow">Disponible para prácticas y trainee</span>
                         <h1 class="hero__title" id="nombre">Alejandro Martínez</h1>
                         <p class="hero__role">Desarrollador junior en formación · Ciberseguridad y hacking ético</p>
+                        <span class="hero__web print-only">cv.alejandromtz.dev · alejandromtz200102@gmail.com · +52 477 640 4850</span>
                         <p class="hero__pitch">
                             Estudiante de Ingeniería en Desarrollo de Software con enfoque autodidacta en ciberseguridad. Formación académica, laboratorios prácticos y experiencia laboral real me dieron disciplina, organización y capacidad para trabajar bajo presión. Busco mi primera oportunidad como desarrollador junior o practicante en ciberseguridad — remoto o en León, Guanajuato.
                         </p>
@@ -154,7 +155,7 @@
                     </article>
 
                     <!-- HABILIDADES -->
-                    <article class="card" aria-labelledby="tecnicas">
+                    <article class="card" aria-labelledby="tecnicas blandas">
                         <h2 class="card__title" id="tecnicas">Habilidades técnicas</h2>
                         <ul class="chips">
                             <li class="chip">Python</li>
@@ -164,7 +165,7 @@
                             <li class="chip">Git y GitHub</li>
                         </ul>
 
-                        <h2 class="card__title card__title--spaced">Habilidades blandas</h2>
+                        <h2 class="card__title card__title--spaced" id="blandas">Habilidades blandas</h2>
                         <ul class="chips">
                             <li class="chip">Responsabilidad</li>
                             <li class="chip">Disciplina</li>
@@ -180,17 +181,17 @@
                         <h2 class="card__title" id="contacto">Contacto</h2>
 
                         <div class="contact__channel">
-                            <span class="contact__label" id="lbl-correo">Correo</span>
+                            <span class="contact__label">Correo</span>
                             <div class="contact__row">
-                                <button type="button" class="contact__value" data-copy="alejandromtz200102@gmail.com" aria-describedby="lbl-correo" title="Copiar correo">alejandromtz200102@gmail.com</button>
+                                <button type="button" class="contact__value" data-copy="alejandromtz200102@gmail.com" aria-label="Copiar correo alejandromtz200102@gmail.com" title="Copiar correo">alejandromtz200102@gmail.com</button>
                                 <a class="contact__link contact__link--action" href="mailto:alejandromtz200102@gmail.com">Enviar correo</a>
                             </div>
                         </div>
 
                         <div class="contact__channel">
-                            <span class="contact__label" id="lbl-tel">Teléfono</span>
+                            <span class="contact__label">Teléfono</span>
                             <div class="contact__row">
-                                <button type="button" class="contact__value" data-copy="+52 477 640 4850" aria-describedby="lbl-tel" title="Copiar teléfono">+52 477 640 4850</button>
+                                <button type="button" class="contact__value" data-copy="+52 477 640 4850" aria-label="Copiar teléfono +52 477 640 4850" title="Copiar teléfono">+52 477 640 4850</button>
                                 <a class="contact__link contact__link--action" href="tel:+524776404850">Llamar</a>
                             </div>
                         </div>
@@ -207,7 +208,7 @@
                             Disponibilidad: medio tiempo o fines de semana, remoto preferente. Abierto a esquemas de prácticas o trainee.
                         </p>
 
-                        <p class="contact__hint">Toca el correo o el teléfono para copiarlo.</p>
+                        <p class="contact__hint">Toca o haz clic en el correo o el teléfono para copiarlo.</p>
 
                         <button type="button" class="contact__share" id="shareBtn">Compartir este CV</button>
                     </article>

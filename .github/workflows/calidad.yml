@@ -1,6 +1,9 @@
-# Revisa en cada push y pull request que el CV no se rompa.
-# No publica nada: GitHub Pages sigue desplegando desde la rama main.
-name: Calidad
+# Revisa que el CV no se rompa y, si todo pasa, lo publica en GitHub Pages.
+#   - push a main / manual: revisa y despliega.
+#   - pull request / lunes programado: solo revisa.
+# El despliegue publica únicamente los archivos del sitio (carpeta _site),
+# no el README ni los archivos de configuración del repo.
+name: Calidad y despliegue
 
 on:
   push:
@@ -13,13 +16,15 @@ on:
 permissions:
   contents: read
 
+# Un grupo por tipo de evento y rama: el run programado ya no cancela
+# un run de push (ni al revés).
 concurrency:
-  group: calidad-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   html:
-    name: Validar HTML
+    name: Validar HTML y CSP
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -29,7 +34,39 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      - run: npx --yes html-validate@9 index.html 404.html
+
+      - name: html-validate (versión fija)
+        run: npx --yes html-validate@9.7.2 index.html 404.html
+
+      - name: Sin estilos, scripts ni eventos en línea (los bloquea la CSP)
+        run: |
+          set -euo pipefail
+          fail=0
+          if grep -nE '\sstyle="' index.html 404.html; then
+            echo "::error::Hay atributos style en línea"; fail=1
+          fi
+          if grep -nE '\son[a-z]+="' index.html 404.html; then
+            echo "::error::Hay manejadores de eventos en línea (onclick, etc.)"; fail=1
+          fi
+          if grep -nE '<style[ >]' index.html 404.html; then
+            echo "::error::Hay bloques <style> en línea"; fail=1
+          fi
+          if grep -nE '<script(\s[^>]*)?>' index.html 404.html | grep -vE 'src=|type="application/ld\+json"'; then
+            echo "::error::Hay bloques <script> en línea"; fail=1
+          fi
+          exit "$fail"
+
+      - name: Las URLs absolutas del propio sitio apuntan a archivos que existen
+        run: |
+          set -euo pipefail
+          fail=0
+          for rel in $(grep -ohE 'https://cv\.alejandromtz\.dev/[^"<> ]*' index.html sitemap.xml robots.txt .well-known/security.txt | sed 's#https://cv\.alejandromtz\.dev/##' | sort -u); do
+            [ -z "$rel" ] && continue # La raíz es index.html
+            if [ ! -e "$rel" ]; then
+              echo "::error::No existe el archivo para https://cv.alejandromtz.dev/$rel"; fail=1
+            fi
+          done
+          exit "$fail"
 
   enlaces:
     name: Enlaces rotos
@@ -41,8 +78,8 @@ jobs:
           persist-credentials: false
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          # LinkedIn bloquea a los bots (responde 999) y el dominio propio
-          # se valida con los archivos locales vía --root-dir.
+          # LinkedIn bloquea a los bots (responde 999). Las URLs del propio
+          # dominio las revisa el job "html" contra los archivos locales.
           args: >-
             --no-progress
             --root-dir "${{ github.workspace }}"
@@ -64,3 +101,45 @@ jobs:
         with:
           configPath: ./lighthouserc.json
           uploadArtifacts: true
+
+  desplegar:
+    name: Publicar en GitHub Pages
+    # Solo si las tres revisiones pasaron, y nunca en PRs ni en el run del lunes
+    needs: [html, enlaces, lighthouse]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    # Nunca cancelar un despliegue a medias
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Armar _site solo con los archivos públicos
+        run: |
+          set -euo pipefail
+          mkdir _site
+          cp -R index.html 404.html robots.txt sitemap.xml favicon.ico \
+                favicon img scripts styles .well-known _site/
+          # Fecha real del último cambio en el sitemap
+          sed -i "s#<lastmod>.*</lastmod>#<lastmod>$(git log -1 --format=%cs)</lastmod>#" _site/sitemap.xml
+          find _site -type f | sort
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+          include-hidden-files: true # Necesario para publicar .well-known/
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

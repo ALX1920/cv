@@ -6,6 +6,7 @@
      2. Reset, layout general y responsive
      3. Botones y chips
      4. Tarjetas y contacto
+     5. Estados hover (solo dispositivos con puntero)
    Los estilos de impresión viven aparte en components/print.css
    (se cargan con media="print" y no bloquean la pantalla).
 ============================================================ */
@@ -30,6 +31,7 @@
     --accent-blue: #38bdf8;
     --accent-purple: #a855f7;
     --accent-green: #22c55e;
+    --accent-red: #f87171;
 
     /* Botones */
     --btn-primary-bg: #22c55e;
@@ -48,6 +50,10 @@
 
 /* Respeta la preferencia del usuario de reducir animaciones */
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
     *,
     *::before,
     *::after {
@@ -63,7 +69,9 @@
 /* ==========================================
    RESET Y BASE
 ========================================== */
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -72,10 +80,7 @@
 html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    text-size-adjust: 100%;
 }
 
 body {
@@ -113,13 +118,14 @@ img {
     margin: 0 auto;
 }
 
-/* Accesibilidad: estado de foco visible para navegación por teclado */
+/* Accesibilidad: estado de foco visible para navegación por teclado.
+   Sin border-radius: el contorno ya sigue la forma de cada elemento
+   y cambiarlo deformaba los botones de píldora. */
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
     outline: 2px solid var(--accent-blue);
     outline-offset: 3px;
-    border-radius: 4px;
 }
 
 /* Oculta visualmente pero mantiene accesible para lectores de pantalla */
@@ -130,7 +136,8 @@ button:focus-visible,
     padding: 0;
     margin: -1px;
     overflow: hidden;
-    clip: rect(0, 0, 0, 0);
+    clip: rect(0, 0, 0, 0); /* Respaldo para navegadores antiguos */
+    clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
 }
@@ -328,7 +335,7 @@ button:focus-visible,
 /* ==========================================
    RESPONSIVE
 ========================================== */
-@media (max-width: 720px) {
+@media screen and (max-width: 720px) {
     .cv__grid {
         grid-template-columns: 1fr;
     }
@@ -355,7 +362,7 @@ button:focus-visible,
     }
 }
 
-@media (max-width: 640px) {
+@media screen and (max-width: 640px) {
     .section {
         padding: 28px 0 40px;
     }
@@ -380,6 +387,7 @@ button:focus-visible,
 ========================================== */
 .not-found {
     min-height: 100vh;
+    min-height: 100svh; /* Altura real en móvil (sin la barra del navegador) */
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -410,24 +418,18 @@ button:focus-visible,
     background: var(--btn-primary-bg);
     color: var(--text-on-accent);
 }
-.btn--primary:hover {
-    background: var(--btn-primary-bg-hover);
-    transform: translateY(-1px);
-}
 
 .btn--ghost {
     background: transparent;
     border-color: var(--btn-ghost-border);
     color: var(--text-main);
 }
-.btn--ghost:hover { border-color: var(--accent-blue); }
 
 .btn--secondary {
     background: var(--btn-secondary-bg);
     border-color: var(--btn-secondary-border);
     color: var(--text-main);
 }
-.btn--secondary:hover { background: rgba(56, 189, 248, 0.12); }
 
 /* ==========================================
    CHIPS
@@ -460,10 +462,6 @@ button:focus-visible,
     border: 1px solid var(--accent-blue);
     color: var(--accent-blue);
     transition: background var(--transition-fast), transform var(--transition-fast);
-}
-.contact__share:hover {
-    background: rgba(56, 189, 248, 0.15);
-    transform: translateY(-1px);
 }
 
 /* ============================================================
@@ -542,10 +540,15 @@ button:focus-visible,
     border: 1px solid var(--border-strong);
     transition: border-color var(--transition-fast), color var(--transition-fast);
 }
-.contact__value:hover { border-color: var(--accent-blue); }
-.contact__value[data-copied="true"] {
+.contact__value[data-state="success"],
+.contact__share[data-state="success"] {
     border-color: var(--accent-green);
     color: var(--accent-green);
+}
+.contact__value[data-state="error"],
+.contact__share[data-state="error"] {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
 }
 
 .contact__link {
@@ -555,10 +558,42 @@ button:focus-visible,
     font-size: 0.85rem;
     color: var(--accent-purple);
 }
-.contact__link:hover { text-decoration: underline; }
 
 .contact__note,
 .contact__hint {
     font-size: 0.8rem;
     color: var(--text-muted);
+}
+
+/* ============================================================
+   5. ESTADOS HOVER
+   Solo en dispositivos con puntero real: en pantallas táctiles el
+   hover se queda "pegado" después de tocar.
+============================================================ */
+@media (hover: hover) {
+    .btn--primary:hover {
+        background: var(--btn-primary-bg-hover);
+        transform: translateY(-1px);
+    }
+
+    .btn--ghost:hover {
+        border-color: var(--accent-blue);
+    }
+
+    .btn--secondary:hover {
+        background: rgba(56, 189, 248, 0.12);
+    }
+
+    .contact__share:hover {
+        background: rgba(56, 189, 248, 0.15);
+        transform: translateY(-1px);
+    }
+
+    .contact__value:hover {
+        border-color: var(--accent-blue);
+    }
+
+    .contact__link:hover {
+        text-decoration: underline;
+    }
 }

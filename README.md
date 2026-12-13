@@ -10,19 +10,20 @@ cv/
 ├── 404.html                    # Página de error para GitHub Pages
 ├── robots.txt / sitemap.xml    # SEO
 ├── .well-known/security.txt    # Contacto para reportar vulnerabilidades (RFC 9116)
-├── .nojekyll                   # Evita que Jekyll ignore .well-known/
 ├── img/
 │   ├── perfil-200/400.webp     # Foto de perfil (srcset 1x/2x)
 │   ├── perfil-400.jpg          # Respaldo para navegadores sin WebP
 │   ├── logo-84.webp / .png     # Logo del encabezado (2x de 42 px)
 │   └── og-image.jpg            # Vista previa para redes (1200×630)
 ├── scripts/
-│   └── script.js               # Anti-iframe, copiar contacto, compartir, PDF, año
+│   └── script.js               # Anti-iframe, copiar contacto, compartir, PDF, año (sin globales)
 ├── styles/
 │   ├── main.css                # Todos los estilos de pantalla (tokens → layout → componentes)
 │   └── components/
 │       └── print.css           # Estilos para imprimir / guardar como PDF
-├── .github/workflows/          # CI de calidad (ver abajo)
+├── .github/
+│   ├── workflows/calidad.yml   # Revisiones y despliegue (ver abajo)
+│   └── dependabot.yml          # Actualiza las acciones fijadas por SHA
 └── CNAME
 ```
 
@@ -42,30 +43,47 @@ estilos ni scripts en línea. Además:
   `createElement`.
 - **Anti-clickjacking**: como `frame-ancestors` no funciona desde `<meta>`,
   `script.js` oculta el contenido si la página se carga dentro de un iframe.
+  Limitación conocida: un iframe con `sandbox` sin `allow-scripts` impide que
+  el script corra. La solución completa requiere cabeceras HTTP reales
+  (por ejemplo, Cloudflare Pages). El riesgo es bajo porque la página no
+  tiene acciones sensibles.
+- **CSP con `default-src 'none'`**: solo se permite lo que el sitio usa
+  (scripts, estilos, imágenes y manifest del propio dominio).
 - **Rama `main` protegida** contra force-push y borrado.
 
 Recuerda renovar la fecha `Expires` de `security.txt` cada año.
 
-## Integración continua
+## Integración continua y despliegue
 
 `.github/workflows/calidad.yml` corre en cada push, en cada pull request y
 cada lunes:
 
-- **html-validate** — HTML válido y accesible (`.htmlvalidate.json`).
+- **html-validate** (versión fija) — HTML válido y accesible (`.htmlvalidate.json`).
+- **Guardia de CSP** — falla si alguien agrega `style=""`, `onclick=""`,
+  `<style>` o `<script>` en línea, que la CSP bloquearía.
+- **URLs propias** — comprueba que `og:image`, el sitemap y `security.txt`
+  apunten a archivos que existen.
 - **lychee** — enlaces rotos (LinkedIn se excluye porque bloquea bots).
 - **Lighthouse** — accesibilidad, buenas prácticas y SEO ≥ 90; rendimiento
   ≥ 90 como aviso (`lighthouserc.json`). Corre 3 veces y usa una lentitud de
   CPU de 2× porque los servidores de GitHub ya son más lentos de lo que
   Lighthouse asume.
+- **Despliegue** — solo en push a `main` y solo si todo lo anterior pasa.
+  Publica en GitHub Pages una carpeta `_site` con los archivos del sitio
+  (sin README ni configuración) y pone en el sitemap la fecha real del
+  último commit.
 
 Las acciones están fijadas por SHA para evitar ataques a la cadena de
-suministro. El workflow no despliega nada: GitHub Pages sigue publicando
-desde `main`.
+suministro, y Dependabot abre un PR semanal para actualizarlas.
+
+> GitHub Pages debe estar configurado con **Source: GitHub Actions**
+> (Settings → Pages). El dominio personalizado se configura ahí mismo; el
+> archivo `CNAME` se conserva solo como referencia.
 
 Para validar el HTML en local:
 
 ```bash
-npx html-validate index.html 404.html
+npx html-validate@9.7.2 index.html 404.html
 ```
 
 ## Tecnologías
